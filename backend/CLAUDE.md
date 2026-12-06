@@ -40,6 +40,7 @@ seed/dev-seed.sql     # 로컬용 가상 데이터 (실존 인물 금지)
 ## 규칙
 
 - **GET만 허용.** 데이터 변경은 batch만 한다.
+- **빌드 전용 API (N-08):** 모든 `/api/*`는 `lib/auth.ts`의 토큰 인증을 거친다. 인증을 우회하는 라우트나 CORS를 추가하지 않는다. 로컬 토큰은 `.dev.vars` (`.dev.vars.example` 참고).
 - **계층 분리:** routes에서 Drizzle·D1을 직접 쓰지 않는다 (DB를 Postgres로 옮길 때 `db/`, `repositories/`만 바꾸기 위해).
 - **비용 방어:** 사용자 입력은 `lib/params.ts`로 제한하고, 모든 목록 쿼리에 `limit`을 건다. 새 GET 라우트도 `/api/*` 캐시를 거치게 한다.
 - **Workers 제약:** 요청당 CPU 10ms (무료). Node 전용 패키지는 `src/`에서 쓰지 않는다 (batch에서는 가능).

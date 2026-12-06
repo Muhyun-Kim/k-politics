@@ -4,10 +4,8 @@
   "main": "src/index.ts",
   "compatibility_date": "2025-12-01",
   "observability": { "enabled": true },
-  "vars": {
-    // 쉼표로 구분. 운영 환경에서는 Pages 도메인으로 바꾼다.
-    "ALLOWED_ORIGINS": "http://localhost:4321"
-  },
+  // Secrets (값은 커밋하지 않음)
+  //   BUILD_API_TOKEN: 빌드 전용 토큰. 운영은 `npx wrangler secret put BUILD_API_TOKEN`, 로컬은 .dev.vars
   "d1_databases": [
     {
       "binding": "DB",
