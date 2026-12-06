@@ -1,0 +1,20 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "k-politics-api",
+  "main": "src/index.ts",
+  "compatibility_date": "2025-12-01",
+  "observability": { "enabled": true },
+  "vars": {
+    // 쉼표로 구분. 운영 환경에서는 Pages 도메인으로 바꾼다.
+    "ALLOWED_ORIGINS": "http://localhost:4321"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "k-politics",
+      // `npx wrangler d1 create k-politics` 출력값으로 교체
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "drizzle"
+    }
+  ]
+}
