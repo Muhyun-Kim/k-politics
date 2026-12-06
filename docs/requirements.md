@@ -34,6 +34,7 @@
 | N-05 | 보안 | 읽기 전용, 관리자 화면 없음, CSP 등 보안 헤더 적용, 모든 계정 2단계 인증 |
 | N-06 | 접근성 | 시맨틱 HTML, 키보드 탐색 가능, 대비 기준 WCAG AA |
 | N-07 | 이식성 | DB 접근은 repository 계층에 모아, 나중에 Postgres 등으로 옮길 때 그 계층만 바꾸면 되게 함 |
+| N-08 | API 비공개 | backend API는 frontend 빌드 전용. 빌드 토큰(`Authorization: Bearer`)이 없는 요청은 401. 외부 공개 API는 제공하지 않음 |
 
 ## 5. 범위 외 (하지 않는 것)
 
