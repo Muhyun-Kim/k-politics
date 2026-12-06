@@ -24,3 +24,7 @@ npm run batch:apply:local -w backend
 ```
 
 배포 절차는 [docs/architecture.md](docs/architecture.md)를 참고하세요.
+
+## 라이선스
+
+코드는 [MIT License](LICENSE)로 공개합니다. 서비스에 표시되는 데이터의 저작권과 이용 조건은 각 출처(열린국회정보, 중앙선거관리위원회)의 약관을 따릅니다.
