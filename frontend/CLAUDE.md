@@ -10,7 +10,7 @@ Astro 정적 사이트(SSG) → Cloudflare Pages. 빌드할 때 backend API를 �
    - 새 색상·컴포넌트·페이지 패턴·문구 유형이 필요하면 → **design.md 수정안을 먼저 보여주고 확인받는다.** 확인 전에는 코드를 쓰지 않는다.
 3. **데이터 확인:** 필요한 데이터가 `../backend/src/api-types.ts`에 있는지 확인한다 (backend의 다른 파일은 열지 않는다).
    - 없으면 범위를 "둘 다"로 바꾸고 backend부터 진행한다.
-4. **구현:** design.md의 토큰(CSS 변수)과 컴포넌트만 사용한다. 색상·간격 값을 코드에 직접 쓰지 않는다.
+4. **구현:** design.md의 토큰(`--md-sys-*`, `--space-*`)과 컴포넌트 클래스만 사용한다. 색상 값·임의의 크기를 코드에 직접 쓰지 않는다. 기준 색을 바꿀 때는 `scripts/generate-theme.mjs`의 SEED를 고치고 `npm run theme` 후 대비를 다시 확인한다.
 5. **검증:**
    - `npm run typecheck -w frontend`
    - `ALLOW_EMPTY_DATA=1 npm run build -w frontend` (데이터가 필요하면 backend dev를 띄운 뒤 빌드)
@@ -30,7 +30,9 @@ src/
     index.astro           # F-01 의원 목록
     members/[id].astro    # F-02~F-05 의원 상세
     about.astro           # F-07 데이터 출처, F-08 정정 요청 안내
-  styles/global.css   # design.md의 토큰을 CSS 변수로 정의
+  styles/tokens.css   # M3 색 토큰 (자동 생성. 직접 수정 금지. 내용을 읽을 필요 없음)
+  styles/global.css   # M3 글자·모양·간격 토큰 + 컴포넌트 스타일
+scripts/generate-theme.mjs  # 기준 색 → tokens.css 생성 (`npm run theme`)
 public/_headers       # Cloudflare Pages 보안 헤더 (CSP 등)
 ```
 

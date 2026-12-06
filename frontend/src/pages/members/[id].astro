@@ -25,9 +25,9 @@ const billTables: { key: string; heading: string; bills: BillSummary[] }[] = [
 <Base title={member.name} description={`${member.name} 의원의 발의 법안과 공개 정보 (공식 출처 기준)`}>
   <h1>
     {member.name}
-    {member.nameHanja && <span class="muted">({member.nameHanja})</span>}
+    {member.nameHanja && <span class="supporting-text">({member.nameHanja})</span>}
   </h1>
-  {!member.isCurrent && <p class="muted">제22대 국회 임기 중 퇴직한 전 의원입니다. 정당·지역구는 국회 역대 의원 자료 기준입니다.</p>}
+  {!member.isCurrent && <p class="supporting-text">제22대 국회 임기 중 퇴직한 전 의원입니다. 정당·지역구는 국회 역대 의원 자료 기준입니다.</p>}
 
   <section aria-labelledby="profile">
     <h2 id="profile">기본 정보</h2>
@@ -38,7 +38,7 @@ const billTables: { key: string; heading: string; bills: BillSummary[] }[] = [
       <dt>당선 대수</dt><dd>{member.units ?? "-"}</dd>
       <dt>소속 위원회</dt><dd>{member.committee ?? "-"}</dd>
     </dl>
-    <p class="muted">
+    <p class="supporting-text">
       출처: {member.sourceUrl ? <a href={member.sourceUrl} rel="noopener">열린국회정보</a> : "열린국회정보"} · 수집일 {
         formatDate(member.updatedAt)
       }
@@ -51,6 +51,7 @@ const billTables: { key: string; heading: string; bills: BillSummary[] }[] = [
       member.criminalRecords.length === 0 ? (
         <p>수집된 기록이 없습니다.</p>
       ) : (
+        <div class="table-wrap">
         <table>
           <thead>
             <tr>
@@ -72,15 +73,16 @@ const billTables: { key: string; heading: string; bills: BillSummary[] }[] = [
                   <a href={r.sourceUrl} rel="noopener">
                     원문
                   </a>{" "}
-                  <span class="muted">(확인 {formatDate(r.sourceCheckedAt)})</span>
+                  <span class="supporting-text">(확인 {formatDate(r.sourceCheckedAt)})</span>
                 </td>
               </tr>
             ))}
           </tbody>
         </table>
+        </div>
       )
     }
-    <p class="muted">중앙선거관리위원회 후보자 등록 시 제출된 자료 기준입니다.</p>
+    <p class="supporting-text">중앙선거관리위원회 후보자 등록 시 제출된 자료 기준입니다.</p>
   </section>
 
   {
@@ -90,6 +92,7 @@ const billTables: { key: string; heading: string; bills: BillSummary[] }[] = [
         {t.bills.length === 0 ? (
           <p>수집된 기록이 없습니다.</p>
         ) : (
+          <div class="table-wrap">
           <table>
             <thead>
               <tr>
@@ -101,7 +104,7 @@ const billTables: { key: string; heading: string; bills: BillSummary[] }[] = [
             <tbody>
               {t.bills.map((b) => (
                 <tr>
-                  <td>{b.proposeDate ?? "-"}</td>
+                  <td class="nowrap">{b.proposeDate ?? "-"}</td>
                   <td>
                     {b.detailUrl ? (
                       <a href={b.detailUrl} rel="noopener">
@@ -116,9 +119,10 @@ const billTables: { key: string; heading: string; bills: BillSummary[] }[] = [
               ))}
             </tbody>
           </table>
+          </div>
         )}
       </section>
     ))
   }
-  <p class="muted">법안 출처: 열린국회정보 · 국회 의안정보시스템</p>
+  <p class="supporting-text">법안 출처: 열린국회정보 · 국회 의안정보시스템</p>
 </Base>

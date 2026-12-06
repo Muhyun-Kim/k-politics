@@ -7,27 +7,33 @@ const groups = [
   { key: "current", heading: "현직 의원", items: members.filter((m) => m.isCurrent) },
   { key: "former", heading: "전 의원 (제22대 임기 중 퇴직)", items: members.filter((m) => !m.isCurrent) },
 ].filter((g) => g.items.length > 0);
+// 정당 칩은 모두 같은 스타일, 가나다순 (design.md 7장)
 const parties = [...new Set(members.map((m) => m.party).filter((p): p is string => !!p))].sort((a, b) =>
   a.localeCompare(b, "ko"),
 );
+const currentCount = groups.find((g) => g.key === "current")?.items.length ?? 0;
 ---
 
 <Base title="k-politics">
   <h1>국회의원 목록</h1>
-  <p class="muted">현직 {groups.find((g) => g.key === "current")?.items.length ?? 0}명</p>
+  <p class="supporting-text">현직 {currentCount}명</p>
 
-  <div class="filters" role="search">
-    <label>
-      이름
-      <input id="filter-name" type="search" maxlength="20" placeholder="이름으로 찾기" />
+  <div role="search">
+    <label class="search-field">
+      <span class="visually-hidden">이름</span>
+      <input id="filter-name" type="search" maxlength="20" placeholder="이름으로 찾기" autocomplete="off" />
     </label>
-    <label>
-      정당
-      <select id="filter-party">
-        <option value="">전체</option>
-        {parties.map((p) => <option value={p}>{p}</option>)}
-      </select>
-    </label>
+    <fieldset class="chip-set">
+      <legend class="visually-hidden">정당</legend>
+      <button type="button" class="chip" data-party="" aria-pressed="true"><span class="chip__body">전체</span></button>
+      {
+        parties.map((p) => (
+          <button type="button" class="chip" data-party={p} aria-pressed="false">
+            <span class="chip__body">{p}</span>
+          </button>
+        ))
+      }
+    </fieldset>
   </div>
 
   {members.length === 0 && <p>수집된 데이터가 없습니다.</p>}
@@ -35,13 +41,12 @@ const parties = [...new Set(members.map((m) => m.party).filter((p): p is string 
     groups.map((g) => (
       <section aria-labelledby={`group-${g.key}`}>
         <h2 id={`group-${g.key}`}>{g.heading}</h2>
-        <ul class="member-list">
+        <ul class="card-grid">
           {g.items.map((m) => (
             <li data-name={m.name} data-party={m.party ?? ""}>
-              <a href={`/members/${m.id}`}>
-                <strong>{m.name}</strong>
-                <br />
-                <span class="muted">
+              <a class="card" href={`/members/${m.id}`}>
+                <span class="card__title">{m.name}</span>
+                <span class="card__subtitle">
                   {m.party ?? "-"} · {m.district ?? "-"}
                 </span>
               </a>
@@ -56,18 +61,24 @@ const parties = [...new Set(members.map((m) => m.party).filter((p): p is string 
 <script>
   // 빌드된 목록을 브라우저에서 필터링만 한다 (API 호출 없음)
   const nameInput = document.querySelector<HTMLInputElement>("#filter-name");
-  const partySelect = document.querySelector<HTMLSelectElement>("#filter-party");
-  const items = document.querySelectorAll<HTMLLIElement>(".member-list li");
+  const chips = document.querySelectorAll<HTMLButtonElement>(".chip");
+  const items = document.querySelectorAll<HTMLLIElement>(".card-grid li");
+  let party = "";
 
   function apply() {
     const q = nameInput?.value.trim() ?? "";
-    const party = partySelect?.value ?? "";
     for (const li of items) {
       const ok = (!q || (li.dataset.name ?? "").includes(q)) && (!party || li.dataset.party === party);
       li.hidden = !ok;
     }
   }
 
+  for (const chip of chips) {
+    chip.addEventListener("click", () => {
+      party = chip.dataset.party ?? "";
+      for (const c of chips) c.setAttribute("aria-pressed", String(c === chip));
+      apply();
+    });
+  }
   nameInput?.addEventListener("input", apply);
-  partySelect?.addEventListener("change", apply);
 </script>
