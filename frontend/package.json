@@ -6,7 +6,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "typecheck": "astro check"
+    "typecheck": "astro check",
+    "theme": "tsx scripts/generate-theme.mjs"
   },
   "dependencies": {
     "astro": "^7.3.8"
@@ -14,6 +15,8 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@k-politics/backend": "*",
+    "@material/material-color-utilities": "^0.4.0",
+    "tsx": "^4.23.15",
     "typescript": "^6.0.3"
   }
 }
