@@ -47,4 +47,5 @@ public/_headers       # Cloudflare Pages 보안 헤더 (CSP 등)
 | 변수 | 설명 | 기본값 |
 |---|---|---|
 | `API_BASE` | backend URL | `http://127.0.0.1:8787` |
+| `BUILD_API_TOKEN` | backend 빌드 전용 토큰. `backend/.dev.vars`와 같은 값 (로컬은 `frontend/.env`, 운영은 Pages 환경변수). **`PUBLIC_` 접두사를 붙이지 않는다** (붙이면 브라우저 번들에 노출됨) | — |
 | `ALLOW_EMPTY_DATA` | `1`이면 API 연결 실패 시 빈 데이터로 빌드 (로컬 확인용. **운영 금지**) | — |

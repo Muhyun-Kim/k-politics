@@ -10,6 +10,8 @@
 
 ```bash
 npm install
+cp backend/.dev.vars.example backend/.dev.vars   # BUILD_API_TOKEN 입력 (openssl rand -hex 32)
+cp frontend/.env.example frontend/.env           # 같은 BUILD_API_TOKEN 입력
 npm run db:migrate:local -w backend   # 로컬 D1 테이블 생성
 npm run db:seed:local -w backend      # 가상 데이터 투입
 npm run dev:backend                   # 터미널 1: http://127.0.0.1:8787

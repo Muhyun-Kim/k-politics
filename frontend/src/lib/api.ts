@@ -13,6 +13,8 @@ import type {
 
 const API_BASE = (import.meta.env.API_BASE ?? "http://127.0.0.1:8787").replace(/\/$/, "");
 const ALLOW_EMPTY = import.meta.env.ALLOW_EMPTY_DATA === "1";
+// backend는 빌드 전용 토큰이 없으면 401 (docs/requirements.md N-08)
+const BUILD_API_TOKEN = import.meta.env.BUILD_API_TOKEN ?? "";
 
 // API 응답은 엣지에 최대 1시간 캐시된다. 배치 직후 재빌드가 캐시된 옛 데이터를 받지 않도록
 // 빌드마다 다른 파라미터를 붙여 캐시를 우회한다 (backend는 모르는 파라미터를 무시).
@@ -21,7 +23,7 @@ const BUILD_ID = Date.now().toString(36);
 async function get<T>(path: string): Promise<T> {
   const url = new URL(`${API_BASE}${path}`);
   url.searchParams.set("_build", BUILD_ID);
-  const res = await fetch(url);
+  const res = await fetch(url, { headers: { Authorization: `Bearer ${BUILD_API_TOKEN}` } });
   if (!res.ok) throw new Error(`API ${path} → HTTP ${res.status}`);
   return (await res.json()) as T;
 }
