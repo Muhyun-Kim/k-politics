@@ -1,0 +1,36 @@
+---
+import Base from "../layouts/Base.astro";
+---
+
+<Base title="데이터 출처">
+  <h1>데이터 출처와 이용 안내</h1>
+
+  <section aria-labelledby="sources">
+    <h2 id="sources">데이터 출처</h2>
+    <ul>
+      <li><a href="https://open.assembly.go.kr" rel="noopener">열린국회정보</a>: 국회의원 인적사항, 발의 법률안</li>
+      <li><a href="https://info.nec.go.kr" rel="noopener">중앙선거관리위원회 선거통계시스템</a>: 후보자 등록 시 제출된 전과 기록</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="schedule">
+    <h2 id="schedule">수집 주기</h2>
+    <p>국회 데이터는 매일 한 번 자동으로 수집합니다. 전과 기록은 선거 후 공개 자료를 원문과 대조해 입력합니다.</p>
+  </section>
+
+  <section aria-labelledby="policy">
+    <h2 id="policy">표시 원칙</h2>
+    <ul>
+      <li>공공기관이 공개한 자료만 사용하며, 각 항목에 출처와 수집일을 표시합니다.</li>
+      <li>원문을 그대로 옮기며, 서비스가 의원을 평가하거나 순위를 매기지 않습니다.</li>
+      <li>"수집된 기록이 없습니다"는 해당 사실이 없다는 뜻이 아니라, 본 서비스가 수집한 자료에 없다는 뜻입니다.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="correction" id="correction">
+    <h2>정정 요청</h2>
+    <!-- TODO(docs/requirements.md 미결 사항): 정정 요청 연락처 확정 후 기입 -->
+    <p>오류를 발견하시면 해당 페이지 주소와 근거 자료를 함께 알려주세요. 확인 후 신속하게 반영합니다.</p>
+    <p class="muted">연락처: 준비 중</p>
+  </section>
+</Base>

@@ -1,0 +1,19 @@
+{
+  "name": "@k-politics/frontend",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "typecheck": "astro check"
+  },
+  "dependencies": {
+    "astro": "^7.3.8"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@k-politics/backend": "*",
+    "typescript": "^6.0.3"
+  }
+}

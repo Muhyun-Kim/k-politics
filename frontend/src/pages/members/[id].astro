@@ -1,0 +1,124 @@
+---
+import type { BillSummary } from "@k-politics/backend/api-types";
+import Base from "../../layouts/Base.astro";
+import { fetchAllBills, fetchMember, fetchMembers } from "../../lib/api";
+import { formatDate } from "../../lib/format";
+
+export async function getStaticPaths() {
+  const members = await fetchMembers();
+  return members.map((m) => ({ params: { id: m.id } }));
+}
+
+const id = Astro.params.id as string;
+const [member, leadBills, coBills] = await Promise.all([
+  fetchMember(id),
+  fetchAllBills(id, "lead"),
+  fetchAllBills(id, "co"),
+]);
+
+const billTables: { key: string; heading: string; bills: BillSummary[] }[] = [
+  { key: "lead", heading: `대표발의 법안 (${member.billCounts.lead}건)`, bills: leadBills },
+  { key: "co", heading: `공동발의 법안 (${member.billCounts.co}건)`, bills: coBills },
+];
+---
+
+<Base title={member.name} description={`${member.name} 의원의 발의 법안과 공개 정보 (공식 출처 기준)`}>
+  <h1>
+    {member.name}
+    {member.nameHanja && <span class="muted">({member.nameHanja})</span>}
+  </h1>
+  {!member.isCurrent && <p class="muted">제22대 국회 임기 중 퇴직한 전 의원입니다. 정당·지역구는 국회 역대 의원 자료 기준입니다.</p>}
+
+  <section aria-labelledby="profile">
+    <h2 id="profile">기본 정보</h2>
+    <dl class="profile">
+      <dt>정당</dt><dd>{member.party ?? "-"}</dd>
+      <dt>지역구</dt><dd>{member.district ?? "-"}</dd>
+      <dt>당선 횟수</dt><dd>{member.electedCount ?? "-"}</dd>
+      <dt>당선 대수</dt><dd>{member.units ?? "-"}</dd>
+      <dt>소속 위원회</dt><dd>{member.committee ?? "-"}</dd>
+    </dl>
+    <p class="muted">
+      출처: {member.sourceUrl ? <a href={member.sourceUrl} rel="noopener">열린국회정보</a> : "열린국회정보"} · 수집일 {
+        formatDate(member.updatedAt)
+      }
+    </p>
+  </section>
+
+  <section aria-labelledby="criminal">
+    <h2 id="criminal">전과 기록</h2>
+    {
+      member.criminalRecords.length === 0 ? (
+        <p>수집된 기록이 없습니다.</p>
+      ) : (
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">죄명</th>
+              <th scope="col">형량</th>
+              <th scope="col">확정일</th>
+              <th scope="col">기준 선거 / 출처</th>
+            </tr>
+          </thead>
+          <tbody>
+            {member.criminalRecords.map((r) => (
+              <tr>
+                <td>{r.offense}</td>
+                <td>{r.sentence ?? "-"}</td>
+                <td>{r.decidedOn ?? "-"}</td>
+                <td>
+                  {r.electionName}
+                  <br />
+                  <a href={r.sourceUrl} rel="noopener">
+                    원문
+                  </a>{" "}
+                  <span class="muted">(확인 {formatDate(r.sourceCheckedAt)})</span>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )
+    }
+    <p class="muted">중앙선거관리위원회 후보자 등록 시 제출된 자료 기준입니다.</p>
+  </section>
+
+  {
+    billTables.map((t) => (
+      <section aria-labelledby={`bills-${t.key}`}>
+        <h2 id={`bills-${t.key}`}>{t.heading}</h2>
+        {t.bills.length === 0 ? (
+          <p>수집된 기록이 없습니다.</p>
+        ) : (
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">발의일</th>
+                <th scope="col">법안명</th>
+                <th scope="col">처리 상태</th>
+              </tr>
+            </thead>
+            <tbody>
+              {t.bills.map((b) => (
+                <tr>
+                  <td>{b.proposeDate ?? "-"}</td>
+                  <td>
+                    {b.detailUrl ? (
+                      <a href={b.detailUrl} rel="noopener">
+                        {b.title}
+                      </a>
+                    ) : (
+                      b.title
+                    )}
+                  </td>
+                  <td>{b.status ?? "-"}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
+      </section>
+    ))
+  }
+  <p class="muted">법안 출처: 열린국회정보 · 국회 의안정보시스템</p>
+</Base>

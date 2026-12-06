@@ -1,0 +1,73 @@
+---
+import Base from "../layouts/Base.astro";
+import { fetchMembers } from "../lib/api";
+
+const members = await fetchMembers();
+const groups = [
+  { key: "current", heading: "현직 의원", items: members.filter((m) => m.isCurrent) },
+  { key: "former", heading: "전 의원 (제22대 임기 중 퇴직)", items: members.filter((m) => !m.isCurrent) },
+].filter((g) => g.items.length > 0);
+const parties = [...new Set(members.map((m) => m.party).filter((p): p is string => !!p))].sort((a, b) =>
+  a.localeCompare(b, "ko"),
+);
+---
+
+<Base title="k-politics">
+  <h1>국회의원 목록</h1>
+  <p class="muted">현직 {groups.find((g) => g.key === "current")?.items.length ?? 0}명</p>
+
+  <div class="filters" role="search">
+    <label>
+      이름
+      <input id="filter-name" type="search" maxlength="20" placeholder="이름으로 찾기" />
+    </label>
+    <label>
+      정당
+      <select id="filter-party">
+        <option value="">전체</option>
+        {parties.map((p) => <option value={p}>{p}</option>)}
+      </select>
+    </label>
+  </div>
+
+  {members.length === 0 && <p>수집된 데이터가 없습니다.</p>}
+  {
+    groups.map((g) => (
+      <section aria-labelledby={`group-${g.key}`}>
+        <h2 id={`group-${g.key}`}>{g.heading}</h2>
+        <ul class="member-list">
+          {g.items.map((m) => (
+            <li data-name={m.name} data-party={m.party ?? ""}>
+              <a href={`/members/${m.id}`}>
+                <strong>{m.name}</strong>
+                <br />
+                <span class="muted">
+                  {m.party ?? "-"} · {m.district ?? "-"}
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+</Base>
+
+<script>
+  // 빌드된 목록을 브라우저에서 필터링만 한다 (API 호출 없음)
+  const nameInput = document.querySelector<HTMLInputElement>("#filter-name");
+  const partySelect = document.querySelector<HTMLSelectElement>("#filter-party");
+  const items = document.querySelectorAll<HTMLLIElement>(".member-list li");
+
+  function apply() {
+    const q = nameInput?.value.trim() ?? "";
+    const party = partySelect?.value ?? "";
+    for (const li of items) {
+      const ok = (!q || (li.dataset.name ?? "").includes(q)) && (!party || li.dataset.party === party);
+      li.hidden = !ok;
+    }
+  }
+
+  nameInput?.addEventListener("input", apply);
+  partySelect?.addEventListener("change", apply);
+</script>
