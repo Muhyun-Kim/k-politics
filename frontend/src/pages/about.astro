@@ -27,6 +27,30 @@ import Base from "../layouts/Base.astro";
     </ul>
   </section>
 
+  <section aria-labelledby="bill-status">
+    <h2 id="bill-status">법안 처리 상태 용어</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">용어</th>
+            <th scope="col">설명</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="nowrap">계류 중</td><td>아직 본회의 처리 결과가 없는 법안</td></tr>
+          <tr><td class="nowrap">원안가결 / 수정가결</td><td>본회의에서 원안대로 / 수정해서 가결됨</td></tr>
+          <tr><td class="nowrap">대안반영폐기</td><td>법안 자체는 폐기됐지만 내용이 위원회 대안에 반영됨</td></tr>
+          <tr><td class="nowrap">수정안반영폐기</td><td>법안 자체는 폐기됐지만 내용이 수정안에 반영됨</td></tr>
+          <tr><td class="nowrap">철회 / 폐기 / 부결</td><td>발의자 철회 / 임기 만료 등으로 폐기 / 본회의에서 부결</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="supporting-text">
+      본회의 가결은 법률 공포와 같지 않습니다(재의요구 등). 공포 여부는 현재 표시하지 않습니다.
+    </p>
+  </section>
+
   <section aria-labelledby="correction" id="correction">
     <h2>정정 요청</h2>
     <!-- TODO(docs/requirements.md 미결 사항): 정정 요청 연락처 확정 후 기입 -->
