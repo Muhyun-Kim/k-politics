@@ -65,11 +65,10 @@ body {
   background: var(--md-sys-color-surface);
 }
 
-main,
-.site-footer {
+main {
   max-width: var(--page-max-width);
   margin: 0 auto;
-  padding: 0 var(--page-margin);
+  padding: 0 var(--page-margin) var(--space-12);
 }
 
 h1 {
@@ -334,13 +333,6 @@ td.nowrap {
   white-space: nowrap;
 }
 
-/* ── 푸터 ────────────────────────────────────────────────── */
-.site-footer {
-  margin-top: var(--space-12);
-  padding-top: var(--space-6);
-  padding-bottom: var(--space-6);
-  border-top: 1px solid var(--md-sys-color-outline-variant);
-}
 
 /* ── 움직임 줄이기 ───────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {

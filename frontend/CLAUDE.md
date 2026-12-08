@@ -24,7 +24,7 @@ design.md           # ★ 디자인 규칙 (토큰·컴포넌트·문구·접근
 src/
   lib/api.ts          # backend 호출 (빌드 시점 전용)
   lib/format.ts       # 날짜 등 표시 형식
-  layouts/Base.astro  # 공통 레이아웃 (헤더, 면책 문구 푸터)
+  layouts/Base.astro  # 공통 레이아웃 (헤더)
   components/         # 재사용 컴포넌트 (design.md의 컴포넌트 목록과 일치시킨다)
   pages/
     index.astro           # F-01 의원 목록
