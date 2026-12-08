@@ -2,7 +2,7 @@
 import type { BillSummary } from "@k-politics/backend/api-types";
 import Base from "../../layouts/Base.astro";
 import { fetchAllBills, fetchMember, fetchMembers } from "../../lib/api";
-import { formatDate } from "../../lib/format";
+import { formatBillStatus, formatDate } from "../../lib/format";
 
 export async function getStaticPaths() {
   const members = await fetchMembers();
@@ -102,7 +102,9 @@ const billTables: { key: string; heading: string; bills: BillSummary[] }[] = [
               </tr>
             </thead>
             <tbody>
-              {t.bills.map((b) => (
+              {t.bills.map((b) => {
+                const status = formatBillStatus(b.status);
+                return (
                 <tr>
                   <td class="nowrap">{b.proposeDate ?? "-"}</td>
                   <td>
@@ -114,9 +116,13 @@ const billTables: { key: string; heading: string; bills: BillSummary[] }[] = [
                       b.title
                     )}
                   </td>
-                  <td>{b.status ?? "-"}</td>
+                  <td>
+                    {status.label}
+                    {status.note && <span class="supporting-text block">{status.note}</span>}
+                  </td>
                 </tr>
-              ))}
+                );
+              })}
             </tbody>
           </table>
           </div>
