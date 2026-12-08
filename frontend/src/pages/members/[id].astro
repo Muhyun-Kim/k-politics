@@ -27,7 +27,7 @@ const billTables: { key: string; heading: string; bills: BillSummary[] }[] = [
     {member.name}
     {member.nameHanja && <span class="supporting-text">({member.nameHanja})</span>}
   </h1>
-  {!member.isCurrent && <p class="supporting-text">제22대 국회 임기 중 퇴직한 전 의원입니다. 정당·지역구는 국회 역대 의원 자료 기준입니다.</p>}
+  {!member.isCurrent && <p class="supporting-text">제22대 국회 임기 중 퇴직한 전 의원이에요. 정당·지역구는 국회 역대 의원 자료 기준이에요.</p>}
 
   <section aria-labelledby="profile">
     <h2 id="profile">기본 정보</h2>
@@ -49,7 +49,7 @@ const billTables: { key: string; heading: string; bills: BillSummary[] }[] = [
     <h2 id="criminal">전과 기록</h2>
     {
       member.criminalRecords.length === 0 ? (
-        <p>수집된 기록이 없습니다.</p>
+        <p>수집된 기록이 없어요.</p>
       ) : (
         <div class="table-wrap">
         <table>
@@ -82,7 +82,7 @@ const billTables: { key: string; heading: string; bills: BillSummary[] }[] = [
         </div>
       )
     }
-    <p class="supporting-text">중앙선거관리위원회 후보자 등록 시 제출된 자료 기준입니다.</p>
+    <p class="supporting-text">중앙선거관리위원회 후보자 등록 때 제출된 자료 기준이에요.</p>
   </section>
 
   {
@@ -90,7 +90,7 @@ const billTables: { key: string; heading: string; bills: BillSummary[] }[] = [
       <section aria-labelledby={`bills-${t.key}`}>
         <h2 id={`bills-${t.key}`}>{t.heading}</h2>
         {t.bills.length === 0 ? (
-          <p>수집된 기록이 없습니다.</p>
+          <p>수집된 기록이 없어요.</p>
         ) : (
           <div class="table-wrap">
           <table>

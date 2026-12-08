@@ -36,7 +36,7 @@ const currentCount = groups.find((g) => g.key === "current")?.items.length ?? 0;
     </fieldset>
   </div>
 
-  {members.length === 0 && <p>수집된 데이터가 없습니다.</p>}
+  {members.length === 0 && <p>수집된 데이터가 없어요.</p>}
   {
     groups.map((g) => (
       <section aria-labelledby={`group-${g.key}`}>
