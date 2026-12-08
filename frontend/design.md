@@ -2,6 +2,21 @@
 
 frontend 코드는 이 문서를 따른다. 기준은 **Material Design 3 (M3)**이다. 새로운 토큰·컴포넌트·패턴이 필요하면 **이 문서를 먼저 수정하고 확인받은 뒤** 코드를 쓴다.
 
+## 0. 디자인 방향
+
+**한 줄 요약: 처음 보는 사람도 쉽게 이해하는, 친근한 국회 안내서.**
+색은 차분하게(회청색), 모양과 말투는 친근하게. 단 1-1 서비스 원칙(중립·사실)이 항상 우선한다.
+
+| 키워드 | 화면에서는 | 피하는 것 |
+|---|---|---|
+| 친근함 | 둥근 모서리, 넉넉한 여백, 해요체 | 관공서 양식 같은 빽빽한 화면 |
+| 알기 쉬움 | 어려운 용어 옆에 바로 설명, 요약 먼저 상세는 나중에 | 전문 용어만 나열 |
+| 가벼움 | 카드형 묶음, 정보 구분용 작은 아이콘만 | 평가를 담은 배지, 경고 색 |
+| 공정함 | 모든 의원·정당을 같은 모양으로, 출처 표시 | 특정 대상 강조, 순위 |
+| 확장성 | 의원 상세를 섹션 단위로 구성 (영상·청원 등을 나중에 끼워 넣기 쉽게) | 한 덩어리로 된 페이지 |
+
+**판단 기준:** ① 처음 보는 사람이 설명 없이 이해할 수 있는가? ② 특정 의원·정당에 유리하거나 불리해 보이지 않는가?
+
 ## 1. 원칙
 
 ### 1-1. 서비스 원칙 (최우선)
@@ -18,13 +33,15 @@ frontend 코드는 이 문서를 따른다. 기준은 **Material Design 3 (M3)**
 | 색상 역할, 글자 크기, 모서리, 간격, 상태 표시, 반응형, 움직임 | 적용 |
 | 동적 색상 (사용자 배경화면 기반) | 적용 안 함. 고정 색 체계 사용 |
 | Roboto 글꼴 | 적용 안 함. 시스템 한글 글꼴 + M3 글자 크기 체계 |
+| 어두운 테마 | 적용 안 함. 밝은 테마 하나만 사용 |
 | Material Web 등 컴포넌트 라이브러리 | 적용 안 함 (JS 증가, CSP 충돌, 유지보수 모드) |
 
 ## 2. 색상
 
 - **기준 색:** `#5f6f81` (채도가 낮은 회청색), 체계 `SchemeNeutral`
 - **생성:** `npm run theme -w frontend` → `src/styles/tokens.css` (자동 생성, 직접 수정 금지). 색 값을 직접 고르지 않는다.
-- **테마:** 밝은 테마와 어두운 테마. 기기 설정(`prefers-color-scheme`)에 따라 자동 전환
+- **테마:** 밝은 테마만. 기기가 다크 모드여도 밝게 표시한다 (`color-scheme: light`)
+- **기준 색 결정 (2026-12-08):** 청록·보라·초록과 비교한 뒤 회청색 + SchemeNeutral을 유지했다. 친근함은 색이 아니라 모양과 말투로 낸다
 - **사용:** 페이지·컴포넌트에서는 `var(--md-sys-color-*)`만 쓴다. 16진수 색 값을 쓰지 않는다.
 
 | 역할 | 용도 |
@@ -32,12 +49,13 @@ frontend 코드는 이 문서를 따른다. 기준은 **Material Design 3 (M3)**
 | `surface` / `on-surface` | 페이지 배경 / 본문 글자 |
 | `on-surface-variant` | 보조 글자 (출처, 수집일, 부가 설명) |
 | `surface-container-low` | 카드, 표 머리글 배경 |
-| `surface-container` | 상단 바, 검색창 배경 |
+| `surface-container` | 상단 바 배경 |
+| `surface-container-high` | 검색창 배경 |
 | `outline` / `outline-variant` | 입력·칩 테두리 / 구분선, 카드 테두리 |
 | `primary` | 링크, 포커스 표시, 선택된 칩의 표시 |
 | `secondary-container` / `on-secondary-container` | 선택된 필터 칩 배경 / 글자 |
 
-대비 (2026-12-06 확인): 본문 16.3:1, 보조 글자 8.9:1, 링크 6.2:1 (밝은 테마). 어두운 테마도 모두 10:1 이상.
+대비 (2026-12-06 확인): 본문 16.3:1, 보조 글자 8.9:1, 링크 6.2:1.
 
 ## 3. 글자
 
@@ -57,8 +75,8 @@ CSS 변수: `--md-sys-typescale-<토큰>-size`, `-line-height`, `-weight`
 
 ## 4. 모양·간격·높이감
 
-- **모서리:** `--md-sys-shape-corner-*` = none 0 / extra-small 4 / small 8 / medium 12 / large 16 / extra-large 28 / full 9999 (px)
-  - 카드 medium(12), 표 묶음 medium(12), 검색창·칩 full
+- **모서리:** `--md-sys-shape-corner-*` = small 8 / large 16 / full 9999 (px). 쓰는 것만 정의하고, 필요하면 M3 값(extra-small 4, medium 12, extra-large 28)으로 추가한다
+  - 카드·표 묶음 large(16), 칩 small(8, M3 필터 칩 표준), 검색창 full
 - **간격:** 4px 단위만 쓴다 (4, 8, 12, 16, 24, 32, 48). CSS 변수 `--space-1`(4) ~ `--space-12`(48)
 - **높이감:** 그림자 대신 **배경 톤 차이**(surface → surface-container-*)로 층을 구분한다. 그림자는 쓰지 않는다.
 
@@ -93,9 +111,11 @@ CSS 변수: `--md-sys-typescale-<토큰>-size`, `-line-height`, `-weight`
 | 검색창 | Search bar | `.search-field` (index.astro) | 높이 56px, 모서리 full, `surface-container-high`, `<label>` 필수 |
 | 정당 필터 | Filter chip | `.chip` (index.astro) | 높이 32px, 터치 영역 48px. 한 번에 하나 선택 ("전체" 포함). 선택 시 `secondary-container` + `aria-pressed="true"`. **모든 정당 칩은 같은 스타일**, 가나다순 |
 | 프로필 목록 | List | `dl.profile` | 항목명 Label Large(`on-surface-variant`) + 값 Body Large. 값이 없으면 `-` |
-| 데이터 표 | (M3에 없음, M3 토큰으로 스타일) | `.table-wrap > table` | 머리글 Label Large + `surface-container-low`, 행 구분선 `outline-variant`, `th scope="col"` 필수, 값이 없으면 `-` |
+| 데이터 표 | (M3에 없음, M3 토큰으로 스타일) | `.table-wrap > table` | 머리글 Label Large + `surface-container-low`, 행 구분선 `outline-variant`, `th scope="col"` 필수, 값이 없으면 `-`. 날짜·상태처럼 짧은 칸은 `td.nowrap`(줄바꿈 없음) |
 | 출처 표기 | Supporting text | `.supporting-text` | Body Medium + `on-surface-variant`. `출처: <링크> · 수집일 YYYY. M. D.` |
 | 안내 문구 | Supporting text | `.supporting-text` | 페이지 상단 보충 설명 (예: 전 의원 안내) |
+| 표 칸 보조 설명 | Supporting text | `.supporting-text.block` | 표 칸 안에서 값 바로 아래 줄에 표시 (예: 처리 상태 설명) |
+| 스크린리더 전용 글자 | — | `.visually-hidden` | 화면에는 숨기고 스크린리더에만 읽힘 (예: 검색창 라벨, 칩 묶음 제목) |
 
 > 같은 패턴이 두 번 넘게 반복되면 `src/components/*.astro`로 분리하고 이 표의 "구현"을 고친다. (후보: SourceNote, 데이터 표)
 
@@ -108,14 +128,15 @@ CSS 변수: `--md-sys-typescale-<토큰>-size`, `-line-height`, `-weight`
 
 | 상황 | 쓰는 문구 | 쓰지 않는 문구 |
 |---|---|---|
-| 데이터가 없을 때 | 수집된 기록이 없습니다. | 없음, 해당 없음, 깨끗함 |
-| 전 의원 | 제22대 국회 임기 중 퇴직한 전 의원입니다. | 사퇴, 낙마, 상실 등 사유를 추정하는 표현 |
+| 데이터가 없을 때 | 수집된 기록이 없어요. | 없음, 해당 없음, 깨끗함 |
+| 전 의원 | 제22대 국회 임기 중 퇴직한 전 의원이에요. | 사퇴, 낙마, 상실 등 사유를 추정하는 표현 |
 | 법안 처리 상태 | API 원문 그대로 (예: 원안가결, 수정가결, 철회) | 통과/실패/성공 같은 요약 |
 | 처리 결과 값이 없을 때 | 계류 중 | -, 미처리, 방치 |
 | 대안반영폐기 | 대안반영폐기 + 보조 설명 "내용이 위원회 대안에 반영됨" | 폐기만 표시 |
 | 수정안반영폐기 | 수정안반영폐기 + 보조 설명 "내용이 수정안에 반영됨" | 폐기만 표시 |
 | 건수 | `대표발의 법안 (89건)` | 순위, 많다/적다 같은 비교 표현 |
 
+- **말투:** 문장은 해요체로 쓴다 (예: 수집된 기록이 없어요). 표 칸·라벨·버튼처럼 짧은 것은 명사형으로 쓴다 (예: 계류 중, 반영됨)
 - 처리 상태의 보조 설명은 상태 바로 아래에 `.supporting-text.block`으로 둔다. **모든 상태를 같은 색으로** 보여주고, 상태별로 색(가결 초록, 폐기 빨강 등)을 구분하지 않는다. 상태 문구 변환은 `formatBillStatus()` 한 곳에서만 한다.
 - 형용사로 평가하지 않는다. 숫자와 원문만 보여준다.
 - 날짜는 `formatDate()`로 한국 형식(KST)으로 표시한다.
