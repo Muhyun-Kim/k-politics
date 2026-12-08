@@ -23,7 +23,7 @@
 
   /* ── 토큰: 모양·간격 (design.md 4장) ── */
   --md-sys-shape-corner-small: 8px;
-  --md-sys-shape-corner-medium: 12px;
+  --md-sys-shape-corner-large: 16px;
   --md-sys-shape-corner-full: 9999px;
 
   --space-1: 4px;
@@ -260,7 +260,7 @@ a {
   height: 100%;
   padding: var(--space-4);
   border: 1px solid var(--md-sys-color-outline-variant);
-  border-radius: var(--md-sys-shape-corner-medium);
+  border-radius: var(--md-sys-shape-corner-large);
   background: var(--md-sys-color-surface);
   color: var(--md-sys-color-on-surface);
   text-decoration: none;
@@ -305,7 +305,7 @@ dl.profile dd {
 .table-wrap {
   overflow-x: auto;
   border: 1px solid var(--md-sys-color-outline-variant);
-  border-radius: var(--md-sys-shape-corner-medium);
+  border-radius: var(--md-sys-shape-corner-large);
 }
 table {
   width: 100%;
