@@ -1,7 +1,7 @@
 import { and, asc, desc, eq, sql } from "drizzle-orm";
 import type { BillRole, MemberDetail, MemberSummary } from "../api-types";
 import type { DB } from "../db/client";
-import { billProposers, criminalRecords, members } from "../db/schema";
+import { billProposers, criminalRecords, ingestRuns, members } from "../db/schema";
 import { escapeLike } from "../lib/params";
 
 const MAX_MEMBERS = 500; // 현직 300 + 전 의원
@@ -27,7 +27,7 @@ export async function listMembers(db: DB, opts: { q?: string; party?: string }):
 }
 
 export async function getMemberDetail(db: DB, id: string): Promise<MemberDetail | null> {
-  const [member, records, counts] = await Promise.all([
+  const [member, records, counts, lastRun] = await Promise.all([
     db.select().from(members).where(eq(members.id, id)).get(),
     db
       .select({
@@ -46,6 +46,13 @@ export async function getMemberDetail(db: DB, id: string): Promise<MemberDetail 
       .from(billProposers)
       .where(eq(billProposers.memberId, id))
       .groupBy(billProposers.role),
+    // 수집일 = 마지막으로 끝까지 성공한 수집 (partial은 제외, ADR 0003)
+    db
+      .select({ finishedAt: ingestRuns.finishedAt })
+      .from(ingestRuns)
+      .where(and(eq(ingestRuns.source, "assembly"), eq(ingestRuns.status, "success")))
+      .orderBy(desc(ingestRuns.id))
+      .limit(1),
   ]);
   if (!member) return null;
 
@@ -65,6 +72,7 @@ export async function getMemberDetail(db: DB, id: string): Promise<MemberDetail 
     photoUrl: member.photoUrl,
     sourceUrl: member.sourceUrl,
     updatedAt: member.updatedAt,
+    checkedAt: lastRun[0]?.finishedAt ?? null,
     billCounts,
     criminalRecords: records,
   };

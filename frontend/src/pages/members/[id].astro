@@ -40,7 +40,7 @@ const billTables: { key: string; heading: string; bills: BillSummary[] }[] = [
     </dl>
     <p class="supporting-text">
       출처: {member.sourceUrl ? <a href={member.sourceUrl} rel="noopener">열린국회정보</a> : "열린국회정보"} · 수집일 {
-        formatDate(member.updatedAt)
+        formatDate(member.checkedAt)
       }
     </p>
   </section>

@@ -31,7 +31,10 @@ export interface MemberDetail extends MemberSummary {
   units: string | null;
   photoUrl: string | null;
   sourceUrl: string | null;
+  /** 이 의원 정보가 마지막으로 바뀐 시각 */
   updatedAt: string;
+  /** 마지막으로 끝까지 성공한 국회 데이터 수집 시각 (화면의 "수집일"). 없으면 null */
+  checkedAt: string | null;
   billCounts: Record<BillRole, number>;
   criminalRecords: CriminalRecord[];
 }

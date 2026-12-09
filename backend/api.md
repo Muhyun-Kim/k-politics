@@ -36,6 +36,9 @@ backend API는 이 문서를 따른다. 엔드포인트·파라미터·응답이
 ### `GET /api/members/:id`
 의원 상세 + 전과 기록 + 발의 건수.
 
+- `checkedAt`: 마지막으로 끝까지 성공한 국회 데이터 수집 시각 (화면의 "수집일"). 성공한 수집이 없으면 `null`
+- `updatedAt`: 이 의원 정보가 마지막으로 바뀐 시각
+
 응답: `MemberDetail` / 없으면 404
 
 ### `GET /api/members/:id/bills`
@@ -54,3 +57,4 @@ backend API는 이 문서를 따른다. 엔드포인트·파라미터·응답이
 |---|---|
 | 2026-12-06 | 최초 작성. `MemberSummary.isCurrent` 추가 (전 의원 구분) |
 | 2026-12-06 | 빌드 토큰 인증 추가, CORS 제거 (N-08) |
+| 2026-12-08 | `MemberDetail.checkedAt` 추가. `updatedAt`은 "마지막 변경 시각"으로 의미가 바뀜 (N-09) |
