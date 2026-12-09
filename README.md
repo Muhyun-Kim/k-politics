@@ -21,9 +21,11 @@ npm run dev:frontend                  # 터미널 2: http://localhost:4321
 실제 데이터를 쓰려면 `backend/.env.example`을 복사해 `backend/.env`를 만들고 `ASSEMBLY_API_KEY`를 넣은 뒤 아래를 실행합니다.
 
 ```bash
-npm run batch:assembly -w backend
+npm run batch:assembly -w backend -- --local   # 로컬 D1과 비교해 바뀐 것만 SQL로 만듦
 npm run batch:apply:local -w backend
 ```
+
+한 번에 쓰는 양에 상한이 있어서(D1 무료 쓰기 한도 대응), 처음에는 로그에 `partial`이 나옵니다. `success`가 나올 때까지 두 명령을 반복하세요. 상한은 환경변수 `MAX_WRITES`로 바꿀 수 있습니다 (로컬은 한도가 없으므로 예: `MAX_WRITES=2000000`).
 
 배포 절차는 [docs/architecture.md](docs/architecture.md)를 참고하세요.
 

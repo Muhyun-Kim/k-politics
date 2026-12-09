@@ -17,8 +17,8 @@ Cloudflare Workers + Hono API, D1(SQLite) + Drizzle ORM, 공공 API 수집 배�
 
 1. **데이터 출처:** `../docs/data-sources.md`를 확인한다. 새 API나 필드를 쓰면 먼저 실제 응답을 확인하고 문서에 기록한다 (확인 날짜 포함).
 2. **배치 수정:** `batch/ingest-assembly.ts`
-3. **검증:** `npm run batch:assembly -- --from-cache`로 API를 다시 호출하지 않고 SQL을 만든다 → `npm run batch:apply:local` → 결과 로그의 `unknown_codes`가 0인지, 건수가 맞는지 확인한다.
-4. **쓰기 한도 확인:** 생성되는 쓰기 건수가 D1 무료 한도(하루 10만 행)를 넘지 않는지 확인한다.
+3. **검증:** `npm run batch:assembly -- --from-cache --local`로 API를 다시 호출하지 않고 SQL을 만든다 → `npm run batch:apply:local` → 결과 로그의 `unknown_codes`가 0인지, 건수가 맞는지 확인한다.
+4. **쓰기 한도 확인 (N-09):** 로그의 `writes`(예상 쓰기 행 수)가 `MAX_WRITES` 이하인지, 적용 후 **같은 명령을 한 번 더 실행하면 `writes=0`** 인지 확인한다. 배치는 D1의 `content_hash`와 비교해 바뀐 행만 쓴다. 해시에 넣는 값을 바꾸면 다음 실행 때 전체가 다시 써지므로 (여러 날에 나뉨) 사용자에게 먼저 알린다.
 
 ## 구조
 
@@ -55,8 +55,9 @@ npm run typecheck           # src + batch
 npm run db:generate         # 스키마 → 마이그레이션 SQL
 npm run db:migrate:local    # 로컬 D1 마이그레이션
 npm run db:seed:local       # 로컬 D1 가상 데이터
-npm run batch:assembly      # 수집 → .batch/assembly.sql (약 4분, 원본은 .batch/raw/)
-npm run batch:assembly -- --from-cache   # API 호출 없이 SQL만 다시 생성
+npm run batch:assembly -- --local        # 수집 → 로컬 D1과 비교 → .batch/assembly.sql (약 4분, 원본은 .batch/raw/)
+npm run batch:assembly -- --from-cache --local   # API 호출 없이 SQL만 다시 생성
+# CI는 --remote (운영 D1과 비교)
 npm run batch:apply:local   # 생성된 SQL을 로컬 D1에 반영
 npm run cf-typegen          # wrangler.jsonc → worker-configuration.d.ts
 ```

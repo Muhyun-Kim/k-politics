@@ -24,10 +24,12 @@ jobs:
           cache: npm
       - run: npm ci
 
-      - name: 열린국회정보 수집 → SQL 생성
-        run: npm run batch:assembly -w backend
+      - name: 열린국회정보 수집 → 운영 D1과 비교 → 바뀐 것만 SQL 생성 (N-09)
+        run: npm run batch:assembly -w backend -- --remote
         env:
           ASSEMBLY_API_KEY: ${{ secrets.ASSEMBLY_API_KEY }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
 
       - name: D1 반영
         run: npm run batch:apply:remote -w backend

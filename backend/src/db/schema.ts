@@ -15,7 +15,8 @@ export const members = sqliteTable(
     photoUrl: text("photo_url"),
     isCurrent: integer("is_current", { mode: "boolean" }).notNull().default(true), // 현직 의원 API에 있는지
     sourceUrl: text("source_url"),
-    updatedAt: text("updated_at").notNull(), // ISO8601, 마지막 수집 시각
+    updatedAt: text("updated_at").notNull(), // ISO8601, 내용이 마지막으로 바뀐 시각
+    contentHash: text("content_hash"), // 수집 배치의 변경 비교용 지문 (N-09, ADR 0003)
   },
   (t) => [
     index("members_name_idx").on(t.name),
@@ -36,7 +37,9 @@ export const bills = sqliteTable(
     proposeDate: text("propose_date"), // YYYY-MM-DD
     status: text("status"), // 처리 결과 (원문 그대로)
     detailUrl: text("detail_url"),
-    updatedAt: text("updated_at").notNull(),
+    updatedAt: text("updated_at").notNull(), // 내용이 마지막으로 바뀐 시각
+    contentHash: text("content_hash"), // 법안 내용 지문 (N-09, ADR 0003)
+    proposersHash: text("proposers_hash"), // 발의자 목록 지문. 발의 관계를 다 쓴 뒤에 기록
   },
   (t) => [index("bills_propose_date_idx").on(t.proposeDate)],
 );
@@ -99,6 +102,6 @@ export const ingestRuns = sqliteTable("ingest_runs", {
   source: text("source").notNull(),
   startedAt: text("started_at").notNull(),
   finishedAt: text("finished_at"),
-  status: text("status", { enum: ["success", "failed"] }).notNull(),
+  status: text("status", { enum: ["success", "partial", "failed"] }).notNull(), // partial: 쓰기 상한으로 남은 것이 있음
   note: text("note"),
 });
